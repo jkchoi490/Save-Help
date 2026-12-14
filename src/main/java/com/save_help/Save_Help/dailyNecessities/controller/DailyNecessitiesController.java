@@ -826,4 +826,21 @@ public class DailyNecessitiesController {
 
         return ResponseEntity.ok(requiredStock);
     }
+
+    // 생필품의 안전 재고와 최대 재고를 업데이트합니다.
+    @PutMapping("/{necessityId}/stock-policy")
+    public ResponseEntity<DailyNecessitiesDto> updateStockPolicy(
+            @PathVariable("necessityId") Long necessityId,
+            @RequestParam("safetyStock") Integer safetyStock,
+            @RequestParam("maxStock") Integer maxStock
+    ) {
+        DailyNecessitiesDto result =
+                necessitiesService.updateStockPolicy(
+                        necessityId,
+                        safetyStock,
+                        maxStock
+                );
+
+        return ResponseEntity.ok(result);
+    }
 }
