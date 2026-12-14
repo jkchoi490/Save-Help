@@ -209,4 +209,7 @@ public final class KafkaTopics {
     // 생필품 보충
     public static final String DAILY_NECESSITIES_RESTOCK_REQUESTED =
             "dailynecessities.restock.requested";
+
+    public static final String DAILY_NECESSITIES_STOCK_UPDATED =
+            "dailynecessities.stock.updated";
 }

@@ -19,5 +19,6 @@ public enum DailyNecessitiesCategory {
     LEARNING_MATERIAL,      // 학습 용품
     POWER_SUPPLIES, //전기 용품
     REPAIR_SUPPLIES, // 수리 용품
+    MEDICAL_SUPPLIES,        // 의료 소모품
     OTHER       // 기타
 }

@@ -357,5 +357,14 @@ public class DailyNecessities {
                 || !now.isAfter(applyEndedAt));
     }
 
+    public double calculateStockPercentage() {
+        if (maxStock == null || maxStock <= 0) {
+            return 0.0;
+        }
+
+        return (double) calculateAvailableStock()
+                / maxStock * 100;
+    }
+
 
 }

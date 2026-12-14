@@ -370,4 +370,7 @@ WHERE d.active = true
             DailyNecessities.ApprovalStatus approvalStatus,
             @Param("today") LocalDate today
     );
+
+    @Override
+    Optional<DailyNecessities> findById(Long necessityId);
 }

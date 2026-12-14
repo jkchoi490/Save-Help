@@ -1153,5 +1153,54 @@ public class DailyNecessitiesService {
                         DailyNecessities::calculateRequiredStockToSafetyLevel
                 ));
     }
+
+    // 생필품의 안전 재고와 최대 재고를 업데이트 합니다.
+    @Transactional
+    public DailyNecessitiesDto updateStockPolicy(
+            Long necessityId,
+            Integer safetyStock,
+            Integer maxStock
+    ) {
+        DailyNecessities necessity = findEntity(necessityId);
+
+        if (safetyStock != null && safetyStock < 0) {
+            throw new IllegalArgumentException(
+                    "안전 재고는 0 이상이어야 합니다."
+            );
+        }
+
+        if (maxStock != null && maxStock <= 0) {
+            throw new IllegalArgumentException(
+                    "최대 재고는 1 이상이어야 합니다."
+            );
+        }
+
+        if (safetyStock != null
+                && maxStock != null
+                && safetyStock > maxStock) {
+            throw new IllegalArgumentException(
+                    "안전 재고는 최대 재고를 초과할 수 없습니다."
+            );
+        }
+
+        if (maxStock != null
+                && necessity.calculateAvailableStock() > maxStock) {
+            throw new IllegalStateException(
+                    "현재 재고보다 최대 재고를 작게 설정할 수 없습니다."
+            );
+        }
+
+        necessity.setSafetyStock(safetyStock);
+        necessity.setMaxStock(maxStock);
+
+        log.info(
+                "재고 정책 변경 necessityId={}, safetyStock={}, maxStock={}",
+                necessityId,
+                safetyStock,
+                maxStock
+        );
+
+        return DailyNecessitiesDto.fromEntity(necessity);
+    }
 }
 
