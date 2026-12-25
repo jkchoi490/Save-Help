@@ -843,4 +843,15 @@ public class DailyNecessitiesController {
 
         return ResponseEntity.ok(result);
     }
+
+    // 카테고리별 신청 가능한 생필품 목록을 조회합니다.
+    @GetMapping("/available/category")
+    public ResponseEntity<List<DailyNecessitiesDto>> getAvailableItemsByCategory(
+            @RequestParam("category") DailyNecessitiesCategory category
+    ) {
+        List<DailyNecessitiesDto> items =
+                necessitiesService.getAvailableItemsByCategory(category);
+
+        return ResponseEntity.ok(items);
+    }
 }
