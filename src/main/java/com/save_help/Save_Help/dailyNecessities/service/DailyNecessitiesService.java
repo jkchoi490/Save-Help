@@ -1202,5 +1202,29 @@ public class DailyNecessitiesService {
 
         return DailyNecessitiesDto.fromEntity(necessity);
     }
+
+    // 특정 카테고리에 해당하는 신청 가능 생필품을 조회합니다.
+    @Transactional(readOnly = true)
+    public List<DailyNecessitiesDto> getAvailableItemsByCategory(
+            DailyNecessitiesCategory category
+    ) {
+        if (category == null) {
+            throw new IllegalArgumentException(
+                    "카테고리는 필수입니다."
+            );
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+
+        return necessitiesRepository.findAvailableItemsByCategory(
+                        category,
+                        DailyNecessities.ApprovalStatus.APPROVED,
+                        now.toLocalDate(),
+                        now
+                )
+                .stream()
+                .map(DailyNecessitiesDto::fromEntity)
+                .toList();
+    }
 }
 

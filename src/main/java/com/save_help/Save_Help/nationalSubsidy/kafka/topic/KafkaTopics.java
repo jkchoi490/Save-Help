@@ -212,4 +212,7 @@ public final class KafkaTopics {
 
     public static final String DAILY_NECESSITIES_STOCK_UPDATED =
             "dailynecessities.stock.updated";
+
+    public static final String DAILY_NECESSITIES_AUTO_APPLY_RETRY =
+            "dailynecessities.auto-apply.retry" + V1;
 }

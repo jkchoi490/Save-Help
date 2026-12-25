@@ -366,5 +366,16 @@ public class DailyNecessities {
                 / maxStock * 100;
     }
 
+    public int calculateRequiredStockToMaxLevel() {
+        if (maxStock == null) {
+            return 0;
+        }
+
+        return Math.max(
+                maxStock - calculateAvailableStock(),
+                0
+        );
+    }
+
 
 }
