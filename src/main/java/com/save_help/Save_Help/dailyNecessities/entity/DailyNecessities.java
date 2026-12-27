@@ -377,5 +377,15 @@ public class DailyNecessities {
         );
     }
 
+    public int calculateSurplusStock() {
+        if (safetyStock == null) {
+            return 0;
+        }
+
+        return Math.max(
+                calculateAvailableStock() - safetyStock,
+                0
+        );
+    }
 
 }

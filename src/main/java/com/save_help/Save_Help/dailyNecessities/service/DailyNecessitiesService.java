@@ -28,6 +28,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -1223,6 +1224,46 @@ public class DailyNecessitiesService {
                         now
                 )
                 .stream()
+                .map(DailyNecessitiesDto::fromEntity)
+                .toList();
+    }
+
+    // 지정된 재고 수량 범위에 해당하는 생필품을 조회합니다.
+    @Transactional(readOnly = true)
+    public List<DailyNecessitiesDto> getItemsByStockRange(
+            Long centerId,
+            int minStock,
+            int maxStock
+    ) {
+        if (centerId == null) {
+            throw new IllegalArgumentException(
+                    "IllegalArgumentException"
+            );
+        }
+
+        if (minStock < 0 || maxStock < 0) {
+            throw new IllegalArgumentException(
+                    "IllegalArgumentException."
+            );
+        }
+
+        if (minStock > maxStock) {
+            throw new IllegalArgumentException(
+                    "IllegalArgumentException"
+            );
+        }
+
+        return getStockByCenter(centerId)
+                .stream()
+                .filter(item ->
+                        item.calculateAvailableStock() >= minStock
+                )
+                .filter(item ->
+                        item.calculateAvailableStock() <= maxStock
+                )
+                .sorted(Comparator.comparingInt(
+                        DailyNecessities::calculateAvailableStock
+                ))
                 .map(DailyNecessitiesDto::fromEntity)
                 .toList();
     }
