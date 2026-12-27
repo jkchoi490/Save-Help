@@ -381,4 +381,20 @@ WHERE d.active = true
             @Param("today") LocalDate today,
             @Param("now") LocalDateTime now
     );
+
+    // 센터별 지정된 재고 수량 범위에 해당하는 생필품을 조회합니다.
+    @Query("""
+        SELECT d
+        FROM DailyNecessities d
+        WHERE d.providedBy.id = :centerId
+          AND d.approvalStatus = :approvalStatus
+          AND COALESCE(d.stock, 0) BETWEEN :minStock AND :maxStock
+        ORDER BY COALESCE(d.stock, 0) ASC, d.id ASC
+        """)
+    List<DailyNecessities> findItemsByStockRange(
+            @Param("centerId") Long centerId,
+            @Param("minStock") int minStock,
+            @Param("maxStock") int maxStock,
+            @Param("approvalStatus") DailyNecessities.ApprovalStatus approvalStatus
+    );
 }

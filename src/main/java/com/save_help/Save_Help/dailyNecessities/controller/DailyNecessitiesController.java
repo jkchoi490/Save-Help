@@ -854,4 +854,21 @@ public class DailyNecessitiesController {
 
         return ResponseEntity.ok(items);
     }
+
+    // 센터별 지정된 재고 수량 범위에 해당하는 생필품을 조회합니다.
+    @GetMapping("/centers/{centerId}/stock/range")
+    public ResponseEntity<List<DailyNecessitiesDto>> getItemsByStockRange(
+            @PathVariable("centerId") Long centerId,
+            @RequestParam("minStock") int minStock,
+            @RequestParam("maxStock") int maxStock
+    ) {
+        List<DailyNecessitiesDto> items =
+                necessitiesService.getItemsByStockRange(
+                        centerId,
+                        minStock,
+                        maxStock
+                );
+
+        return ResponseEntity.ok(items);
+    }
 }
