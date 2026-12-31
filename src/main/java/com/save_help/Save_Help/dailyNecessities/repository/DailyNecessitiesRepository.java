@@ -374,14 +374,12 @@ WHERE d.active = true
     @Override
     Optional<DailyNecessities> findById(Long necessityId);
 
-    // 특정 카테고리에 해당하는 신청 가능 생필품을 조회합니다.
-    List<DailyNecessities> findAvailableItemsByCategory(
-            @Param("category") DailyNecessitiesCategory category,
-            @Param("approvalStatus") DailyNecessities.ApprovalStatus approvalStatus,
-            @Param("today") LocalDate today,
-            @Param("now") LocalDateTime now
+    // 카테고리별 승인 완료, 활성화 및 재고가 있는 생필품 조회
+    List<DailyNecessities> findByCategoryAndApprovalStatusAndActiveTrueAndStockGreaterThan(
+            DailyNecessitiesCategory category,
+            DailyNecessities.ApprovalStatus approvalStatus,
+            Integer stock
     );
-
     // 센터별 지정된 재고 수량 범위에 해당하는 생필품을 조회합니다.
     @Query("""
         SELECT d

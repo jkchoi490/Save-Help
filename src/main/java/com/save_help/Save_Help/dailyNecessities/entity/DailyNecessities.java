@@ -388,4 +388,19 @@ public class DailyNecessities {
         );
     }
 
+    // 안전재고를 유지하면서 배부할 수 있는 수량을 계산합니다.
+    public int calculateDistributableStock() {
+
+        int currentStock = calculateAvailableStock();
+
+        int reservedStock = safetyStock == null
+                ? 0
+                : safetyStock;
+
+        return Math.max(
+                currentStock - reservedStock,
+                0
+        );
+    }
+
 }

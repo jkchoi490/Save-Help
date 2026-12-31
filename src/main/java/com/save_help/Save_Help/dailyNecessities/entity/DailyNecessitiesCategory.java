@@ -22,5 +22,6 @@ public enum DailyNecessitiesCategory {
     MEDICAL_SUPPLIES,        // 의료 소모품
     NUTRITION,              // 영양 지원 식품
     EMERGENCY_FOOD, // 비상 식량
+    MEAL_KIT,
     OTHER       // 기타
 }

@@ -844,15 +844,14 @@ public class DailyNecessitiesController {
         return ResponseEntity.ok(result);
     }
 
-    // 카테고리별 신청 가능한 생필품 목록을 조회합니다.
-    @GetMapping("/available/category")
-    public ResponseEntity<List<DailyNecessitiesDto>> getAvailableItemsByCategory(
-            @RequestParam("category") DailyNecessitiesCategory category
+    // 카테고리별 신청 가능한 생필품 조회
+    @GetMapping("/available/category/{category}")
+    public ResponseEntity<List<DailyNecessities>> getAvailableItemsByCategory(
+            @PathVariable DailyNecessitiesCategory category
     ) {
-        List<DailyNecessitiesDto> items =
-                necessitiesService.getAvailableItemsByCategory(category);
-
-        return ResponseEntity.ok(items);
+        return ResponseEntity.ok(
+                necessitiesService.getAvailableItemsByCategory(category)
+        );
     }
 
     // 센터별 지정된 재고 수량 범위에 해당하는 생필품을 조회합니다.
