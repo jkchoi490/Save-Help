@@ -218,4 +218,7 @@ public final class KafkaTopics {
 
     public static final String DAILY_NECESSITIES_AUTO_APPLY_RESUMED =
             "dailynecessities.auto-apply.resumed";
+
+    public static final String DAILY_NECESSITIES_STOCK_AUDITED =
+            "dailynecessities.stock.audited";
 }

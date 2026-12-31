@@ -1204,29 +1204,32 @@ public class DailyNecessitiesService {
         return DailyNecessitiesDto.fromEntity(necessity);
     }
 
-    // 특정 카테고리에 해당하는 신청 가능 생필품을 조회합니다.
+    /**
+     * 카테고리별 신청 가능한 생필품을 조회합니다.
+     * 승인 완료된 생필품 중 활성화 상태이며 재고가 있는 품목을 조회합니다.
+     * 현재 시간을 기준으로 신청 가능 여부를 추가 검증합니다.
+     */
     @Transactional(readOnly = true)
-    public List<DailyNecessitiesDto> getAvailableItemsByCategory(
+    public List<DailyNecessities> getAvailableItemsByCategory(
             DailyNecessitiesCategory category
     ) {
         if (category == null) {
-            throw new IllegalArgumentException(
-                    "카테고리는 필수입니다."
-            );
+            throw new IllegalArgumentException("카테고리는 필수입니다.");
         }
 
         LocalDateTime now = LocalDateTime.now();
 
-        return necessitiesRepository.findAvailableItemsByCategory(
+        return necessitiesRepository
+                .findByCategoryAndApprovalStatusAndActiveTrueAndStockGreaterThan(
                         category,
                         DailyNecessities.ApprovalStatus.APPROVED,
-                        now.toLocalDate(),
-                        now
+                        0
                 )
                 .stream()
-                .map(DailyNecessitiesDto::fromEntity)
+                .filter(item -> item.isApplicableAt(now))
                 .toList();
     }
+
 
     // 지정된 재고 수량 범위에 해당하는 생필품을 조회합니다.
     @Transactional(readOnly = true)
